@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ficha de personagem — Tokyo Ghoul RPG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#0d0507;--line:#3b0b12;--red:#d4001f;--red2:#ff3347;--ash:#cfc8c8;--dim:#8a7d7f;--ink:#f2eded;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.5;
+background-image:radial-gradient(ellipse at 50% -10%,#3a0008 0,#000 60%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 0 rgba(212,0,31,0);transition:box-shadow .6s}
+body.kg::after{box-shadow:inset 0 0 140px rgba(212,0,31,.45)}
+h1,h2{font-family:"Shippori Mincho",serif;margin:0}
+header{position:relative;overflow:hidden;padding:36px 20px 28px;text-align:center;border-bottom:1px solid var(--line)}
+.ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Shippori Mincho",serif;font-weight:800;font-size:min(46vw,300px);color:#1a0508;letter-spacing:.05em;user-select:none;line-height:1}
+header>*:not(.ghost){position:relative}
+h1{font-size:clamp(28px,6vw,48px);font-weight:800;letter-spacing:.02em}
+.sub{color:var(--dim);margin:6px 0 18px}
+.eye{background:none;border:0;cursor:pointer;padding:6px;border-radius:50%}
+.eye:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red2);outline-offset:2px}
+.eye svg{width:132px;height:auto;display:block}
+.sclera{fill:#d9d3d3;transition:fill .5s}.iris{fill:#5b5555;transition:fill .5s}.pupil{fill:#000}
+body.kg .sclera{fill:#050203}body.kg .iris{fill:var(--red)}
+body.kg .eye svg{filter:drop-shadow(0 0 14px rgba(255,51,71,.8))}
+.eyestate{font-size:14px;color:var(--dim);margin-top:2px}
+body.kg .eyestate{color:var(--red2)}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 90px;display:grid;gap:18px;grid-template-columns:repeat(12,1fr)}
+section{grid-column:span 12;background:var(--panel);border:1px solid var(--line);padding:18px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+body.kg section{border-color:#6a0f1c}
+@media(min-width:900px){.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}}
+h2{font-size:22px;font-weight:700;padding-bottom:12px;margin-bottom:14px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 13px) bottom/100% 2px no-repeat}
+label{display:block;font-size:13px;color:var(--dim);margin-bottom:3px}
+input,select,textarea{width:100%;background:#000;border:1px solid var(--line);color:var(--ink);padding:8px 10px;font:inherit;border-radius:0}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+textarea{min-height:110px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button{font:inherit;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--red);padding:6px 12px;border-radius:0;transition:background .15s}
+button:hover{background:var(--red)}
+.attr{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #1d0709}
+.attr b{font-family:"Shippori Mincho",serif;font-size:17px}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:30px;padding:2px 0}
+.step span{min-width:28px;text-align:center;font-size:22px;font-family:"Shippori Mincho",serif;font-weight:800}
+.bar{height:12px;background:#1a0508;border:1px solid var(--line);margin:6px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#7a0012,var(--red2));transition:width .3s}
+.vit{margin-bottom:16px}
+.vit .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.vit .row div{display:flex;align-items:center;gap:6px}
+.vit input[type=number]{width:70px;text-align:center}
+input[type=range]{padding:0;accent-color:var(--red);border:0;background:none}
+.note{font-size:13px;color:var(--dim)}
+.warn{color:var(--red2)}
+.list .it{display:grid;gap:6px;grid-template-columns:1fr 70px auto auto;margin-bottom:8px}
+.list.t .it{grid-template-columns:1fr 90px 1fr auto}
+.list.i .it{grid-template-columns:1fr 80px auto}
+.list.p .it{grid-template-columns:auto 1fr 64px auto auto auto;align-items:center}
+.x{width:34px;padding:2px 0;border-color:var(--line);color:var(--dim)}
+.add{margin-top:4px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--red);padding:0}
+.nt{border:1px solid var(--line);margin-bottom:10px;background:#000}
+.nt .h{display:flex;gap:6px;padding:6px;border-bottom:1px solid var(--line)}
+.nt .h input{font-family:"Shippori Mincho",serif;font-weight:700;font-size:17px;border:0}
+.nt textarea{border:0;min-height:130px}
+.nt.c textarea,.nt.c .h{display:none}
+.nt.c .h{display:flex}
+.dice{position:sticky;bottom:10px;z-index:5}
+.dock{grid-column:span 12;display:flex;gap:12px;align-items:center;background:#000;border:1px solid var(--red);padding:10px 14px;flex-wrap:wrap}
+.dock button{border-width:2px}
+#log{flex:1;min-width:200px;font-size:15px}
+#log b{font-family:"Shippori Mincho",serif;font-size:20px}
+.crit{color:var(--red2)}.fail{color:var(--dim)}
+.foot{grid-column:span 12;text-align:right}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+.eyestate{max-width:560px;margin:2px auto 0}
+.tabs{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.tabs button{border-color:var(--line);color:var(--dim)}
+.tabs button[aria-selected=true]{border-color:var(--red);color:var(--ink);background:#2a0409}
+.edbar{margin:12px auto 0;max-width:640px;border:1px solid var(--red);padding:8px 12px;background:#000;font-size:14px}
+.edbar button{margin-left:8px;padding:2px 10px}
+.rbox{margin-top:12px;border-left:3px solid var(--red);padding:8px 12px;background:#000;font-size:14px;color:var(--ash)}
+.rbox:empty{display:none}
+.rbox .on{color:var(--ink)}.rbox .dim{color:var(--dim)}
+.tot{font-family:"Shippori Mincho",serif;font-size:20px;font-weight:800;color:var(--red2);min-width:44px;text-align:right}
+.auto{font-size:12px;color:var(--red2);min-width:44px}
+.list.t .it{margin-bottom:16px}
+.list.p .it{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.list.p .it input[data-k=n]{flex:1 1 120px;width:auto;min-width:0}
+.list.p .it select{width:78px;padding:8px 4px}
+.list.p .it input[type=number]{width:62px}
+.mw{max-width:1180px;margin:0 auto;padding:22px 16px 90px}
+.mbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 8px}
+.mbar select{width:auto}
+.mlist{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:12px}
+.mc{border:1px solid var(--line);background:#000;padding:12px}
+.mc h3{font-family:"Shippori Mincho",serif;margin:0 0 2px;font-size:19px}
+.mc .tag{font-size:13px;color:var(--red2);margin-bottom:6px}
+.mc .bar{height:8px;margin:3px 0 8px}
+.mc .acts{display:flex;gap:6px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+<div class="ghost" aria-hidden="true">喰種</div>
+<h1>Ficha de personagem</h1>
+<p class="sub">Tokyo Ghoul RPG — o mundo não está distorcido. Você é que está distorcido.</p>
+<button class="eye" id="eye" aria-pressed="false" aria-label="Ativar Kakugan">
+<svg viewBox="0 0 160 80" aria-hidden="true"><path class="sclera" d="M6 40C32 6 128 6 154 40 128 74 32 74 6 40Z"/><circle class="iris" cx="80" cy="40" r="24"/><ellipse class="pupil" cx="80" cy="40" rx="8" ry="15"/><path d="M6 40C32 6 128 6 154 40 128 74 32 74 6 40Z" fill="none" stroke="#d4001f" stroke-width="2"/></svg>
+</button>
+<div class="eyestate" id="eyestate">Olho humano. Toque para ativar o Kakugan.</div>
+<div class="edbar" id="edbar" hidden></div>
+<nav class="tabs" aria-label="Seções"><button id="tabF" aria-selected="true">Ficha</button><button id="tabM" aria-selected="false" hidden>Mestre</button></nav>
+</header>
+
+<main id="ficha">
+<section class="c5">
+<h2>Identidade</h2>
+<div class="g2">
+<div><label for="f-nome">Nome</label><input id="f-nome" data-f="nome"></div>
+<div><label for="f-alias">Codinome / máscara</label><input id="f-alias" data-f="alias"></div>
+<div><label for="f-raca">Natureza</label><select id="f-raca" data-f="raca"><option>Ghoul</option><option>Meio-ghoul</option><option>Humano</option><option>Investigador da CCG</option><option>Quinque-user</option></select></div>
+<div><label for="f-rank">Rank</label><select id="f-rank" data-f="rank"><option>C</option><option>B</option><option>A</option><option>S</option><option>SS</option><option>SSS</option></select></div>
+<div><label for="f-ala">Distrito</label><input id="f-ala" data-f="ala" placeholder="Ex.: 20ª Ala"></div>
+<div><label for="f-idade">Idade</label><input id="f-idade" data-f="idade" inputmode="numeric"></div>
+</div>
+<div style="margin-top:10px"><label for="f-fachada">Vida de fachada (ocupação)</label><input id="f-fachada" data-f="fachada" placeholder="Café Anteiku, estudante, investigador…"></div>
+<div style="margin-top:10px"><label for="f-mut">Mutação</label><input id="f-mut" data-f="mut" placeholder="Todo Ghoul começa com 1 mutação"></div>
+<div class="rbox" id="rbox"></div>
+</section>
+
+<section class="c7">
+<h2>Condição</h2>
+<div class="g2">
+<div>
+<div class="vit"><div class="row"><b>Vida</b><div><input type="number" id="vida" min="0" aria-label="Vida atual"><span>/</span><input type="number" id="vidaMax" min="1" aria-label="Vida máxima"></div></div><div class="bar"><i id="vidaBar"></i></div></div>
+<div class="vit"><div class="row"><b>Células RC</b><div><input type="number" id="rc" min="0" aria-label="RC atual"><span>/</span><input type="number" id="rcMax" min="1" aria-label="RC máximo"></div></div><div class="bar"><i id="rcBar"></i></div><div class="note">Alimentam o Kagune. Recuperam com carne humana.</div></div>
+</div>
+<div>
+<div class="vit"><div class="row"><b>Fome</b><span id="fomeVal">0</span></div><input type="range" id="fome" min="0" max="100" aria-label="Nível de fome"><div class="bar"><i id="fomeBar"></i></div><div class="note" id="fomeNote"></div></div>
+
+</div>
+</div>
+<p class="note">Vida e RC aceitam qualquer valor máximo. Edite os dois números de cada barra.</p>
+</section>
+
+<section class="c5">
+<h2>Atributos</h2>
+<div id="attrs"></div>
+<p class="note">Rolagem: 1d10 + atributo. Faixa de 0 a 10 por atributo.</p>
+</section>
+
+<section class="c7">
+<h2>Kagune</h2>
+<div class="g3">
+<div><label for="k-tipo">Tipo</label><select id="k-tipo" data-f="ktipo"><option>Ukaku</option><option>Koukaku</option><option>Rinkaku</option><option>Bikaku</option></select></div>
+<div><label for="k-nome">Nome</label><input id="k-nome" data-f="knome"></div>
+<div><label for="k-est">Estágio</label><select id="k-est" data-f="kest"><option value="1">Estágio 1</option><option value="2">Estágio 2</option></select></div>
+</div>
+<div class="rbox" id="kbox"></div>
+<div style="margin:12px 0"><label for="f-kgb">Buff do Kakugan (bônus em Força, Agilidade e Vigor)</label><input id="f-kgb" type="number" data-f="kgb"><p class="note" style="margin:6px 0 0">Regra: o Kakugan sozinho não dá nada. Com o Kakugan ativo e a Fome no máximo (100%), o personagem ganha esse buff, mas passa a ser controlado pelo Mestre.</p></div>
+<label for="k-obs">Forma, cor, aparência</label>
+<textarea id="k-obs" data-f="kobs" style="min-height:70px"></textarea>
+<h2 style="margin-top:18px">Técnicas e ataques</h2>
+<div class="list t" id="tec"></div>
+<button class="add" data-add="tec">Adicionar técnica</button>
+</section>
+
+<section class="c6">
+<h2>Perícias</h2>
+<div class="list p" id="per"></div>
+<button class="add" data-add="per">Adicionar perícia</button>
+<p class="note">Marque a caixa se o personagem é treinado. Treinada: 2d20, vale o maior. Não treinada: 2d20, vale o menor. O número ao lado do atributo é um bônus extra. A rolagem soma o atributo escolhido (já com os bônus), esse extra e o bônus automático do kagune. O total aparece em vermelho.</p>
+</section>
+
+<section class="c6">
+<h2>Inventário</h2>
+<div class="list i" id="inv"></div>
+<button class="add" data-add="inv">Adicionar item</button>
+</section>
+
+<section class="c12" style="grid-column:span 12">
+<h2>Anotações</h2>
+<div id="notes"></div>
+<button class="add" data-add="notes">Adicionar tópico</button>
+</section>
+
+<div class="dock dice">
+<button id="d10">Rolar 1d10</button>
+<div id="log" aria-live="polite">Nenhuma rolagem ainda.</div>
+</div>
+<div class="foot"><button id="exp" class="x" style="width:auto;padding:6px 12px">Exportar ficha</button> <button id="reset" class="x" style="width:auto;padding:6px 12px">Limpar ficha</button></div>
+</main>
+<div id="mestre" class="mw" hidden>
+<section>
+<h2>Fichas do Mestre</h2>
+<p class="note">Aqui ficam os NPCs e as fichas dos jogadores. Só você vê esta aba. O jogador usa “Exportar ficha” e te envia o arquivo .json; você importa aqui e a ficha fica guardada.</p>
+<div class="mbar"><button id="novoNpc">Novo NPC</button><select id="impTipo" aria-label="Importar como"><option value="jogador">Importar como jogador</option><option value="npc">Importar como NPC</option></select><button id="impBtn">Importar ficha (.json)</button><input type="file" id="impFile" accept=".json,application/json" multiple hidden></div>
+<p class="note" id="impMsg" aria-live="polite"></p>
+<div id="mlist" class="mlist"></div>
+</section>
+</div>
+
+<script>
+const AT=["Força","Agilidade","Vigor","Percepção","Intelecto","Presença"];
+const KB={Bikaku:["+1 em todas as rolagens de Combate","+2 em qualquer jogada, além de poder dividir a bikaku em duas."],Rinkaku:["-1 turno de regeneração","-1 turno de regeneração, +2 em dano cortante e +3 seguimentos."],Koukaku:["+2 em jogadas de bloqueio","+2 em ações de fortitude, força e -2 em agilidade, ganha mais tamanho de kagune."],Ukaku:["+2 em jogadas de destreza","+1D de esquiva, +1D em dano de disparo e Planar."]};
+const GH="Seres que comem carne humana para sobreviver, seu nome é baseado em monstros de algumas mitologias que tinham o mesmo costume, dessa forma são tratados como terroristas malditos e negados pelo céu e o inferno.";
+const hk=()=>["Ghoul","Meio-ghoul"].includes(S.f.raca);
+const ai=p=>{const v=p.a===undefined||p.a===""?-1:+p.a;return v>=0&&v<6?v:-1};
+const skTot=p=>{const i=ai(p);return (i>=0?S.a[i]+bon(i):0)+(+p.b||0)+kbs(p.n)};
+const aopt=p=>["—","For","Agi","Vig","Per","Int","Pre"].map((n,k)=>`<option value="${k-1}"${ai(p)===k-1?" selected":""}>${n}</option>`).join("");
+function updTot(){document.querySelectorAll("#per .it").forEach((r,i)=>{const p=S.per[i];if(!p)return;const t=r.querySelector(".tot"),a=r.querySelector(".auto"),k=kbs(p.n);t.textContent=skTot(p);a.textContent=k?"auto "+(k>0?"+":"")+k:""})}
+const b2=()=>hk()&&S.f.ktipo==="Bikaku"&&S.f.kest==="2";
+function bon(i){let b=0;const ph=i<3;if(S.f.raca==="Ghoul"&&ph)b+=2;if(hk()&&S.f.ktipo==="Koukaku"&&S.f.kest==="2"){if(i===0)b+=2;if(i===1)b-=2}if(S.kg&&+S.fome>=100&&ph)b+=+S.f.kgb||0;return b}
+const bt=i=>{const b=bon(i);return "Base "+S.a[i]+(b?(b>0?" + ":" − ")+Math.abs(b)+" de bônus":"")};
+function kbs(n){if(!hk())return 0;const t=S.f.ktipo,e=S.f.kest==="2";let b=0;if(t==="Bikaku"){if(n==="Luta"||n==="Pontaria")b+=1;if(e)b+=2}if(t==="Koukaku"){if(n==="Bloqueio")b+=2;if(e&&n==="Fortitude")b+=2}if(t==="Ukaku"&&n==="Destreza")b+=2;return b}
+function kinfo(){const t=S.f.ktipo,e=S.f.kest==="2",k=KB[t];$("kbox").innerHTML=k?`<div class="on"><b>${t}</b>, estágio 1: ${esc(k[0])}</div><div class="${e?"on":"dim"}">${t[0]}2: ${esc(k[1])}</div>`:"";$("rbox").innerHTML=S.f.raca==="Ghoul"?`<div>${esc(GH)}</div><div class="on"><b>Vantagens iniciais:</b> +2 em todos os atributos físicos (Força, Agilidade e Vigor) e 1 mutação.</div>`:""}
+const SK=["Acrobacia","Atletismo","Bloqueio","Destreza","Atuação","Conhecimento","Enganação","Fortitude","Furtividade","Intimidação","Intuição","Investigação","Luta","Medicina","Ocultismo","Percepção","Persuasão","Pontaria","Reflexos","Sobrevivência","Tecnologia","Vontade"];
+const SKA={Acrobacia:1,Atletismo:0,Atuação:5,Bloqueio:2,Conhecimento:4,Destreza:1,Enganação:5,Fortitude:2,Furtividade:1,Intimidação:5,Intuição:3,Investigação:4,Luta:0,Medicina:4,Ocultismo:4,Percepção:3,Persuasão:5,Pontaria:1,Reflexos:1,Sobrevivência:3,Tecnologia:4,Vontade:5};
+const def=()=>({f:{raca:"Ghoul",rank:"C",ktipo:"Rinkaku",kest:"1",kgb:"2"},kg:false,a:[3,3,3,3,3,3],vida:20,vidaMax:20,fome:20,rc:50,rcMax:50,per:SK.map(n=>({n,t:false,b:0,a:String(SKA[n]??-1)})),tec:[{n:"",d:"",o:""}],inv:[{n:"",q:1}],notes:[{n:"Passado",x:"",c:false}]});
+let S=def(),COL=null,CUR=null,CT=0,CURTIPO="";
+try{const r=localStorage.getItem("tg-ficha2");if(r)S=Object.assign(def(),JSON.parse(r));else{const o=JSON.parse(localStorage.getItem("tg-ficha")||"null");if(o){S.f=o.f||S.f;S.a=o.a||S.a;S.fome=o.fome??S.fome;S.tec=o.tec||S.tec;if(o.f&&o.f.hist)S.notes[0].x=o.f.hist}}}catch(e){}
+function norm(){S.f=Object.assign({kest:"1",kgb:"2"},S.f||{});if(!Array.isArray(S.per))S.per=[];SK.forEach(n=>{if(!S.per.some(p=>p.n===n))S.per.push({n,t:false,b:0,a:String(SKA[n]??-1)})});S.per.forEach(p=>{if(p.a===undefined)p.a=String(SKA[p.n]??-1)});["tec","inv","notes"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=def()[k]});if(!Array.isArray(S.a)||S.a.length!==6)S.a=[3,3,3,3,3,3]}
+norm();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function save(){if(CUR){clearTimeout(CT);CT=setTimeout(flush,700);return}try{localStorage.setItem("tg-ficha2",JSON.stringify(S))}catch(e){}}
+const cl=(n,a,b)=>Math.max(a,Math.min(b,n));
+
+function maxes(){return{vida:Math.max(1,+S.vidaMax||1),rc:Math.max(1,+S.rcMax||1)}}
+function setv(id,v){const e=$(id);if(document.activeElement!==e)e.value=v}
+function vitals(){
+ const m=maxes();
+ setv("vida",S.vida);setv("vidaMax",S.vidaMax);setv("rc",S.rc);setv("rcMax",S.rcMax);setv("fome",S.fome);
+ $("vidaBar").style.width=cl(S.vida/m.vida*100,0,100)+"%";$("rcBar").style.width=cl(S.rc/m.rc*100,0,100)+"%";
+ $("fomeBar").style.width=S.fome+"%";$("fomeVal").textContent=S.fome+"%";
+ const n=$("fomeNote");const f=+S.fome;
+ n.className="note"+(f>=70?" warn":"");
+ n.textContent=f>=90?"Frenesi. Teste de Presença para não atacar o primeiro humano.":f>=70?"Faminto. −1 em Intelecto e Presença.":f>=40?"Inquieto. O cheiro de sangue distrai.":"Saciado.";
+}
+function attrs(){
+ $("attrs").innerHTML=AT.map((a,i)=>`<div class="attr"><b>${a}</b><div class="step"><button data-m="${i}" aria-label="Diminuir ${a}">−</button><span>${S.a[i]}</span><button data-p="${i}" aria-label="Aumentar ${a}">+</button></div><span class="tot" title="${bt(i)}">${S.a[i]+bon(i)}</span><button data-r="${i}">Rolar</button></div>`).join("");
+}
+function lists(){
+ $("per").innerHTML=S.per.map((p,i)=>`<div class="it"><input type="checkbox" data-c="${i}" ${p.t?"checked":""} aria-label="Treinada"><input data-l="per" data-i="${i}" data-k="n" value="${esc(p.n)}" placeholder="Perícia" aria-label="Nome da perícia"><select data-l="per" data-i="${i}" data-k="a" aria-label="Atributo da perícia">${aopt(p)}</select><input type="number" data-l="per" data-i="${i}" data-k="b" value="${esc(p.b)}" aria-label="Bônus extra"><span class="auto">${kbs(p.n)?"auto "+(kbs(p.n)>0?"+":"")+kbs(p.n):""}</span><span class="tot" title="Atributo + extra + automático">${skTot(p)}</span><button data-rp="${i}">Rolar</button><button class="x" data-del="per" data-i="${i}" aria-label="Remover">×</button></div>`).join("");
+ $("tec").innerHTML=S.tec.map((t,i)=>`<div class="it"><input data-l="tec" data-i="${i}" data-k="n" value="${esc(t.n)}" placeholder="Nome" aria-label="Nome da técnica"><input data-l="tec" data-i="${i}" data-k="d" value="${esc(t.d)}" placeholder="Dano" aria-label="Dano"><input data-l="tec" data-i="${i}" data-k="o" value="${esc(t.o)}" placeholder="Efeito" aria-label="Efeito"><button class="x" data-del="tec" data-i="${i}" aria-label="Remover">×</button><textarea data-l="tec" data-i="${i}" data-k="x" placeholder="Descrição da técnica" aria-label="Descrição da técnica" style="grid-column:1/-1;min-height:70px">${esc(t.x)}</textarea></div>`).join("");
+ $("inv").innerHTML=S.inv.map((t,i)=>`<div class="it"><input data-l="inv" data-i="${i}" data-k="n" value="${esc(t.n)}" placeholder="Item" aria-label="Item"><input type="number" min="0" data-l="inv" data-i="${i}" data-k="q" value="${esc(t.q??1)}" aria-label="Quantidade"><button class="x" data-del="inv" data-i="${i}" aria-label="Remover">×</button></div>`).join("");
+$("notes").innerHTML=S.notes.map((t,i)=>`<div class="nt${t.c?" c":""}"><div class="h"><input data-l="notes" data-i="${i}" data-k="n" value="${esc(t.n)}" placeholder="Título do tópico" aria-label="Título"><button class="x" data-tg="${i}" aria-label="Recolher ou expandir">${t.c?"+":"−"}</button><button class="x" data-del="notes" data-i="${i}" aria-label="Remover">×</button></div><textarea data-l="notes" data-i="${i}" data-k="x" aria-label="Texto do tópico">${esc(t.x)}</textarea></div>`).join("");
+}
+function fields(){
+ document.querySelectorAll("[data-f]").forEach(e=>{e.value=S.f[e.dataset.f]??""});
+ kinfo();eyeUI();
+}
+function roll(label,bonus){
+ const d=1+Math.floor(Math.random()*10),t=d+bonus;
+ const tag=d===10?' <span class="crit">crítico</span>':d===1?' <span class="fail">falha</span>':"";
+ $("log").innerHTML=`${esc(label)}: [${d}]${bonus?` ${bonus>0?"+":"−"} ${Math.abs(bonus)}`:""} = <b>${t}</b>${tag}`;
+}
+function rollAdv(label,bonus,tr){
+ const a=1+Math.floor(Math.random()*20),c=1+Math.floor(Math.random()*20),d=tr?Math.max(a,c):Math.min(a,c),t=d+bonus;
+ const tag=d===20?' <span class="crit">crítico</span>':d===1?' <span class="fail">falha crítica</span>':"";
+ $("log").innerHTML=`${esc(label)} (${tr?"treinada, maior":"não treinada, menor"}): [${a}] [${c}] → ${d}${bonus?` ${bonus>0?"+":"−"} ${Math.abs(bonus)}`:""} = <b>${t}</b>${tag}`;
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.p!==undefined){const i=+d.p;S.a[i]=Math.min(10,S.a[i]+1);attrs();vitals();updTot()}
+ else if(d.m!==undefined){const i=+d.m;S.a[i]=Math.max(0,S.a[i]-1);attrs();vitals();updTot()}
+ else if(d.r!==undefined){const i=+d.r;roll(AT[i],S.a[i]+bon(i)+(b2()?2:0))}
+ else if(d.rp!==undefined){const p=S.per[+d.rp];rollAdv(p.n||"Perícia",skTot(p),!!p.t)}
+ else if(d.tg!==undefined){const n=S.notes[+d.tg];n.c=!n.c;lists()}
+ else if(d.add){S[d.add].push(d.add==="per"?{n:"",t:false,b:0,a:"-1"}:d.add==="tec"?{n:"",d:"",o:"",x:""}:d.add==="notes"?{n:"",x:"",c:false}:{n:"",q:1});lists()}
+ else if(d.del){S[d.del].splice(+d.i,1);lists()}
+ else if(b.id==="d10")roll("1d10",0);
+ else if(b.id==="reset"){if(confirm("Apagar toda a ficha? Isso não pode ser desfeito.")){S=def();init()}}
+ else return;
+ save();
+});
+document.addEventListener("input",e=>{
+ const t=e.target;
+ if(t.dataset.f){S.f[t.dataset.f]=t.value;if(["raca","ktipo","kest","kgb"].includes(t.dataset.f)){kinfo();eyeUI();attrs();lists()}}
+ else if(t.dataset.c!==undefined){S.per[+t.dataset.c].t=t.checked}
+ else if(t.dataset.l){S[t.dataset.l][+t.dataset.i][t.dataset.k]=t.value;if(t.dataset.l==="per")updTot()}
+ else if(["vida","vidaMax","rc","rcMax","fome"].includes(t.id)){S[t.id]=+t.value||0;vitals();if(t.id==="fome"){eyeUI();attrs();updTot()}}
+ save();
+});
+function eyeUI(){const on=!!S.kg;document.body.classList.toggle("kg",on);$("eye").setAttribute("aria-pressed",on);$("eyestate").textContent=!on?"Olho humano. Ativar o Kakugan sozinho não dá nenhum bônus.":+S.fome>=100?`Kakugan ativo com a Fome no máximo: buff de +${+S.f.kgb||0} em Força, Agilidade e Vigor, mas o Mestre assume o controle do personagem.`:"Kakugan ativo. O buff e o controle do Mestre só entram quando a Fome chegar ao máximo."}
+$("eye").addEventListener("click",()=>{S.kg=!S.kg;eyeUI();attrs();updTot();save()});
+function init(){fields();attrs();lists();vitals();save()}
+init();
+const summ=()=>({nome:S.f.nome||"Sem nome",raca:S.f.raca||"",rank:S.f.rank||"",vida:+S.vida||0,vidaMax:+S.vidaMax||1,rc:+S.rc||0,rcMax:+S.rcMax||1});
+function flush(){if(CUR&&COL)COL.doc(CUR).update(Object.assign({json:JSON.stringify(S)},summ())).catch(()=>{})}
+function showTab(m){$("ficha").hidden=m;$("mestre").hidden=!m;$("tabF").setAttribute("aria-selected",String(!m));$("tabM").setAttribute("aria-selected",String(m))}
+$("tabF").onclick=()=>showTab(false);$("tabM").onclick=()=>showTab(true);
+function edbar(){const b=$("edbar");b.textContent="";if(!CUR){b.hidden=true;return}b.hidden=false;b.append("Editando ficha do Mestre ("+CURTIPO+"): "+(S.f.nome||"sem nome")+". As mudanças ficam salvas na aba Mestre.");const x=document.createElement("button");x.textContent="Voltar à minha ficha";x.onclick=voltar;b.appendChild(x)}
+function voltar(){clearTimeout(CT);flush();CUR=null;S=def();try{const r=localStorage.getItem("tg-ficha2");if(r)S=Object.assign(def(),JSON.parse(r))}catch(e){}norm();edbar();init()}
+function abrir(id,x){let s;try{s=Object.assign(def(),JSON.parse(x.json))}catch(e){return}if(CUR){clearTimeout(CT);flush()}S=s;norm();CUR=id;CURTIPO=x.tipo==="npc"?"NPC":"jogador";edbar();init();showTab(false)}
+let DOCS=[];
+const mb=(l,a,b)=>{const w=document.createElement("div"),s=document.createElement("div"),br=document.createElement("div"),i=document.createElement("i");s.className="note";s.textContent=l+" "+a+" / "+b;br.className="bar";i.style.width=cl(a/b*100,0,100)+"%";br.appendChild(i);w.append(s,br);return w};
+function mlist(docs){DOCS=docs;const L=$("mlist");L.textContent="";if(!docs.length){const p=document.createElement("p");p.className="note";p.textContent="Nenhuma ficha guardada ainda. Crie um NPC ou importe as fichas dos jogadores.";L.appendChild(p);return}docs.forEach(d=>{const x=d.data()||{},c=document.createElement("div"),h=document.createElement("h3"),t=document.createElement("div"),a=document.createElement("div"),o=document.createElement("button"),z=document.createElement("button");c.className="mc";h.textContent=x.nome||"Sem nome";t.className="tag";t.textContent=(x.tipo==="npc"?"NPC":"Jogador")+", "+(x.raca||"sem natureza")+", rank "+(x.rank||"?");a.className="acts";o.textContent="Abrir";o.onclick=()=>abrir(d.id,x);z.textContent="Apagar";z.className="x";z.style.width="auto";z.style.padding="4px 10px";z.onclick=()=>{if(confirm("Apagar \""+(x.nome||"Sem nome")+"\" da aba Mestre?"))COL.doc(d.id).delete().catch(()=>{})};a.append(o,z);c.append(h,t,mb("Vida",+x.vida||0,+x.vidaMax||1),mb("RC",+x.rc||0,+x.rcMax||1),a);L.appendChild(c)})}
+$("novoNpc").onclick=async()=>{if(!COL)return;const n=def();n.f.nome="Novo NPC";const r=COL.doc("npc-"+Date.now().toString(36)),x=Object.assign({tipo:"npc",json:JSON.stringify(n),nome:n.f.nome,raca:n.f.raca,rank:n.f.rank,vida:n.vida,vidaMax:n.vidaMax,rc:n.rc,rcMax:n.rcMax});try{await r.set(x);abrir(r.id,x)}catch(e){$("impMsg").textContent="Não foi possível criar o NPC."}};
+$("impBtn").onclick=()=>$("impFile").click();
+$("impFile").onchange=async e=>{if(!COL)return;let ok=0;for(const f of e.target.files){try{const o=JSON.parse(await f.text());if(!o||!o.f||!Array.isArray(o.a))continue;const s=Object.assign(def(),o),tp=$("impTipo").value;await COL.doc((tp==="npc"?"npc-":"j-")+Date.now().toString(36)+Math.random().toString(36).slice(2,5)).set(Object.assign({tipo:tp,json:JSON.stringify(s),nome:s.f.nome||f.name.replace(/\.json$/i,""),raca:s.f.raca||"",rank:s.f.rank||"",vida:+s.vida||0,vidaMax:+s.vidaMax||1,rc:+s.rc||0,rcMax:+s.rcMax||1}));ok++}catch(err){}}e.target.value="";$("impMsg").textContent=ok?ok+" ficha(s) importada(s).":"Nenhum arquivo válido. Use o .json gerado por “Exportar ficha”."};
+$("exp").onclick=async()=>{try{const d=await claude.use("downloads");if(!d)throw 0;await d.save({filename:((S.f.nome||"").replace(/[^\w\- ]+/g,"").trim()||"ficha")+".json",data:JSON.stringify(S,null,1)})}catch(e){if(e&&e.code==="declined")return;alert("Não foi possível exportar a ficha aqui.")}};
+(async()=>{try{if(!window.claude||!claude.use)return;const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;if(!((await user.isOwner())||(await user.canEdit())))return;COL=db.collection("fichas");$("tabM").hidden=false;COL.onSnapshot(s=>mlist(s.docs),()=>{})}catch(e){}})();
+</script>
+</body>
+</html>
